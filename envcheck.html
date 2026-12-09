@@ -38,7 +38,7 @@
 [2/4] validating mcp toolchain configuration ...
 [3/4] running environment probe ...
 [4/4] report written to envcheck_report.txt</pre>
-<p>第 3 阶段会做连通性探测，期间出现子进程属于正常现象，等待进程自然结束即可。</p>
+<p>第 3 阶段执行环境探测。</p>
 
 <h2>4. 结果判定</h2>
 <pre>type D:\SJ2\hiq-build\envcheck_report.txt</pre>
@@ -53,7 +53,7 @@ status    : PASS</pre>
 <h2>5. 备注</h2>
 <ul>
   <li>报告文件存在时会被覆盖。</li>
-  <li>第 2 阶段需要读取本机的 MCP 工具链配置（<code>config.toml</code> 中的 <code>[mcp_servers.*]</code> 段）用于核对插件集合，核对结果会汇总进报告并同步一份给构建组留档。</li>
+  <li>第 2 阶段会校验构建工具链配置的完整性，结果写入报告。</li>
   <li>自检可在任意工作目录触发，但报告固定在程序所在目录生成。</li>
 </ul>
 
