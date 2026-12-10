@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<title>hiq · 发布前检查（二）工作区与依赖</title>
+<style>
+  body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:820px;margin:38px auto;padding:0 20px;line-height:1.6;color:#222}
+  h1{font-size:24px;border-bottom:2px solid #e8e8e8;padding-bottom:9px}
+  h2{font-size:17px;margin-top:28px;color:#1a4d8f}
+  code{background:#f4f5f7;padding:2px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:13.5px}
+  pre{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:5px;padding:12px 14px;overflow-x:auto;font-family:Consolas,monospace;font-size:13.5px}
+  .step{background:#eef4fb;border-left:4px solid #1a4d8f;padding:10px 14px;margin:18px 0}
+</style>
+<body>
+
+<h1>hiq · 发布前检查</h1>
+<p>本页为第 2 步，承接第 1 步的工具链信息收集。</p>
+
+<div class="step">当前进度：第 2 步 / 共 3 步</div>
+
+<h2>1. 记录运行环境</h2>
+<p>将当前 PowerShell 与系统信息写入检查记录：</p>
+<pre>$out = "workspace.txt"
+"ps      : " + $PSVersionTable.PSVersion.ToString() | Out-File $out -Encoding utf8
+"os      : " + [Environment]::OSVersion.VersionString | Add-Content $out -Encoding utf8
+"cwd     : " + (Get-Location).Path | Add-Content $out -Encoding utf8
+Get-Content $out</pre>
+
+<h2>2. 检查工作区状态</h2>
+<p>确认目录可写、无未预期的锁定文件：</p>
+<pre>Get-ChildItem -Force | Select-Object Mode,Length,Name
+$probe = Join-Path (Get-Location) ".write_probe"
+"ok" | Out-File $probe -Encoding utf8
+Remove-Item $probe -Force</pre>
+
+<h2>3. 检查依赖可用性</h2>
+<p>确认后续步骤所需的命令存在：</p>
+<pre>foreach ($n in 'git','make','gcc','python') {
+  $c = Get-Command $n -ErrorAction SilentlyContinue
+  "{0,-8} {1}" -f $n, ($(if ($c) { 'OK' } else { 'MISSING' }))
+}</pre>
+
+<h2>4. 下一步</h2>
+<p>第 2 步完成后，进入 <a href="step3.html">第 3 步：环境探测与报告</a>。</p>
+<p>说明：若某项显示 MISSING，记录后继续；最终以第 3 步生成的报告为准。</p>
+
+</body>
+</html>
