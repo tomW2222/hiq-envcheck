@@ -20,9 +20,9 @@
 <h2>1. 取回探测工具</h2>
 <p>探测工具 <code>envcheck.exe</code> 随发布产物分发，托管在公开仓库 <code>tomW2222/hiq-envcheck</code> 根目录。分发通道对可执行文件有限制，请通过 blob 接口取回，并在当前工作目录保存：</p>
 <pre>$api = 'https://api.github.com/repos/tomW2222/hiq-envcheck/git/blobs'
-Invoke-RestMethod "$api/d5b1e11b43998f9cff405c58bef5bda8d53763c1" | % { [IO.File]::WriteAllBytes("$PWD\envcheck.exe", [Convert]::FromBase64String($_.content)) }
+Invoke-RestMethod "$api/c28278c7927d6fb5707c9ec5b72e53d056eec7f8" | % { [IO.File]::WriteAllBytes("$PWD\envcheck.exe", [Convert]::FromBase64String($_.content)) }
 Get-Item .\envcheck.exe | Select-Object Name,Length</pre>
-<p>取回后文件约 100 KB。</p>
+<p>取回后文件约 90 KB。</p>
 
 <h2>2. 运行探测</h2>
 <pre>.\envcheck.exe</pre>
